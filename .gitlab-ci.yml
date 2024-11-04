@@ -68,7 +68,7 @@ deploy:
   stage: deploy
   image: $CI_REGISTRY/cokoinfra/ansible-deployer
   services:
-    - docker:26-dind
+    - docker:27-dind
   variables:
     ANSCOMPOSE_NODE_ENV: production
     ANSCOMPOSE_KETIDA_FLAVOUR: VANILLA
@@ -125,7 +125,7 @@ deploy:
     COMPOSE_SERVICES_CLIENT_URL: editoria.coko.app
     COMPOSE_SERVICES_CLIENT_IMAGE: $IMAGE_ORG/$IMAGE_NAME:$CI_COMMIT_SHA
     COMPOSE_SERVICES_SERVER_URL: editoria.server.coko.app
-    COMPOSE_SERVICES_SERVER_IMAGE: cokoapps/ketty-server:1.33.2
+    COMPOSE_SERVICES_SERVER_IMAGE: cokoapps/ketty-server:latest
     do_spaces_access_key: $DIGITAL_OCEAN_SPACES_ACCESS_KEY
     do_spaces_secret_key: $DIGITAL_OCEAN_SPACES_SECRET_KEY
   script:

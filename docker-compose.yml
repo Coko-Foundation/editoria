@@ -31,7 +31,7 @@ services:
       - ./webpack:/home/node/app/webpack
 
   server:
-    image: cokoapps/ketty-server:1.33.2
+    image: cokoapps/ketty-server:latest
     restart: unless-stopped
     depends_on:
       - db

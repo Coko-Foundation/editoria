@@ -9,7 +9,7 @@ services:
       - SERVER_URL:${SERVER_URL}
 
   server:
-    image: cokoapps/ketty-server:1.33.2
+    image: cokoapps/ketty-server:latest
     entrypoint:
       [
         'sh',
