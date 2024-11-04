@@ -1,6 +1,6 @@
 variables:
-  IMAGE_NAME_DEVELOPMENT: $CI_REGISTRY/ketty/editoria/editoria-dev
-  IMAGE_NAME_PREPRODUCTION: $CI_REGISTRY/ketty/editoria/editoria
+  IMAGE_NAME_DEVELOPMENT: $CI_REGISTRY/coko-org/products/ketty/editoria/editoria-dev
+  IMAGE_NAME_PREPRODUCTION: $CI_REGISTRY/coko-org/products/ketty/editoria/editoria
   IMAGE_ORG: cokoapps
   IMAGE_NAME: editoria
   WORKDIR: /home/node/app
