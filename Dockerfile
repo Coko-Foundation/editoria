@@ -26,7 +26,7 @@ RUN yarn install --frozen-lockfile
 
 COPY . .
 
-RUN yarn pubsweet build
+RUN yarn coko-client-build
 
 # pull the official nginx:1.23.1 base image
 FROM nginx:1.23.1 as serve-stage
@@ -44,6 +44,18 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # containers run nginx with global directives and daemon off
 # RUN nginx -g daemon off
+
+FROM node:18.19.0-alpine3.19
+
+RUN npm install --global serve
+
+WORKDIR /home/node/app
+
+COPY --from=0 /home/node/app/_build ./_build
+COPY --from=0 /home/node/app/node_modules/@coko/client/scripts/env.sh ./env.sh
+
+RUN chown -R node:node .
+USER node
 
 ENTRYPOINT ["sh", "./env.sh"]
 CMD ["npx", "serve", "-p", "8080", "--single", "./_build"]
