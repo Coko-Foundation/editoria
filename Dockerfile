@@ -46,3 +46,4 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 # RUN nginx -g daemon off
 
 ENTRYPOINT ["sh", "./env.sh"]
+CMD ["npx", "serve", "-p", "8080", "--single", "./_build"]
