@@ -26,24 +26,27 @@ RUN yarn install --frozen-lockfile
 
 COPY . .
 
-RUN yarn coko-client-build
+RUN yarn pubsweet build
 
 # pull the official nginx:1.23.1 base image
-FROM nginx:1.23.1 as serve-stage
+# FROM nginx:1.23.1 as serve-stage
 
-# Set working directory to nginx resources directory
-WORKDIR /usr/share/nginx/html
+# # Set working directory to nginx resources directory
+# WORKDIR /usr/share/nginx/html
 
-# Remove default nginx static resources
-RUN rm -rf ./*
+# # Remove default nginx static resources
+# RUN rm -rf ./*
 
-# copies static resources from build stage
-COPY --from=build-stage /home/node/app/_build /usr/share/nginx/html
-COPY --from=build-stage /home/node/app/node_modules/@coko/client/scripts/env.sh ./env.sh
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# # copies static resources from build stage
+# COPY --from=build-stage /home/node/app/_build /usr/share/nginx/html
+# COPY --from=build-stage /home/node/app/node_modules/@coko/client/scripts/env.sh ./env.sh
+# COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# containers run nginx with global directives and daemon off
-# RUN nginx -g daemon off
+# # containers run nginx with global directives and daemon off
+# # RUN nginx -g daemon off
+
+# ENTRYPOINT ["sh", "./env.sh"]
+# CMD ["npx", "serve", "-p", "8080", "--single", "./_build"]
 
 FROM node:18.19.0-alpine3.19
 
