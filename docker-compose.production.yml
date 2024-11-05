@@ -9,8 +9,8 @@ services:
       args:
         - node_env=production
         - server_serve_client=false
-        - feature_book_structure=${FEATURE_BOOK_STRUCTURE}
-        - feature_upload_docx_files=${FEATURE_UPLOAD_DOCX_FILES}
+        - feature_book_structure=${FEATURE_BOOK_STRUCTURE:-false}
+        - feature_upload_docx_files=${FEATURE_UPLOAD_DOCX_FILES:-true}
         - client_ws_min_timeout=${CLIENT_WS_MIN_TIMEOUT:-3000}
         - client_ws_timeout=${CLIENT_WS_TIMEOUT:-30000}
         - locks_ws_url=${LOCKS_WS_URL}

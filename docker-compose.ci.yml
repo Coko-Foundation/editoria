@@ -3,13 +3,26 @@ version: '3'
 services:
   client:
     image: placeholder
+    # build:
+    #   context: ./
+    #   dockerfile: Dockerfile
+    #   args:
+    #     - node_env=production
+    #     - server_serve_client=false
+    #     - feature_book_structure=${FEATURE_BOOK_STRUCTURE}
+    #     - feature_upload_docx_files=${FEATURE_UPLOAD_DOCX_FILES}
+    #     - client_ws_min_timeout=${CLIENT_WS_MIN_TIMEOUT:-3000}
+    #     - client_ws_timeout=${CLIENT_WS_TIMEOUT:-30000}
+    #     - locks_ws_url=${LOCKS_WS_URL}
+    #     - lang_switch=${LANG_SWITCH}
     ports:
       - ${CLIENT_PORT}:80
     environment:
       - SERVER_URL:${SERVER_URL}
 
   server:
-    image: cokoapps/ketty-server:latest
+    image: placeholder
+    # image: cokoapps/ketty-server:latest
     # entrypoint:
     #   [
     #     'sh',
@@ -25,7 +38,6 @@ services:
       - NODE_ENV=production
       - KETIDA_FLAVOUR=VANILLA
       - PUBSWEET_SECRET=${PUBSWEET_SECRET}
-      - SERVER_URL=${SERVER_URL}
       - WEBSOCKET_SERVER_URL=${WEBSOCKET_SERVER_URL}
       - CLIENT_URL=${CLIENT_URL}
       - SERVER_SERVE_CLIENT=false
@@ -34,15 +46,14 @@ services:
       - POSTGRES_DB=${POSTGRES_DB}
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_ALLOW_SELF_SIGNED_CERTIFICATES=true
       - ADMIN_USERNAME=${ADMIN_USERNAME}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
       - ADMIN_GIVEN_NAME=${ADMIN_GIVEN_NAME}
       - ADMIN_SURNAME=${ADMIN_SURNAME}
       - ADMIN_EMAIL=${ADMIN_EMAIL}
-      - SERVER_PORT=${SERVER_PORT:-3000}
-      - WS_SERVER_PORT=${WS_SERVER_PORT:-3333}
-      - WS_HEARTBEAT_INTERVAL=${WS_HEARTBEAT_INTERVAL:-10000}
-      - FAIL_SAFE_UNLOCKING_INTERVAL=${FAIL_SAFE_UNLOCKING_INTERVAL:-12000}
+      - WS_HEARTBEAT_INTERVAL=10000
+      - FAIL_SAFE_UNLOCKING_INTERVAL=12000
       - MAILER_USER=${MAILER_USER}
       - MAILER_PASSWORD=${MAILER_PASSWORD}
       - MAILER_SENDER=${MAILER_SENDER}
