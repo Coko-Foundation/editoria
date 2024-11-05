@@ -10,14 +10,14 @@ services:
 
   server:
     image: cokoapps/ketty-server:latest
-    entrypoint:
-      [
-        'sh',
-        'scripts/setupDevServerKetidaVanilla.sh',
-        'sh',
-        'scripts/createCollection.sh',
-      ]
-    command: ['node', 'startServer.js']
+    # entrypoint:
+    #   [
+    #     'sh',
+    #     'scripts/setupDevServerKetidaVanilla.sh',
+    #     'sh',
+    #     'scripts/createCollection.sh',
+    #   ]
+    # command: ['node', 'startServer.js']
     ports:
       - ${SERVER_PORT:-3000}:${SERVER_PORT:-3000}
       - ${WS_SERVER_PORT:-3333}:${WS_SERVER_PORT:-3333}
